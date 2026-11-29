@@ -1,0 +1,27 @@
+title: EventLog Service Start Type Changed (Security 4657)
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f08
+status: test
+description: |
+  Security event 4657 records the EventLog service Start value being changed to
+  Disabled. This is a second, independent source for the same behaviour as the Sysmon
+  rule, which helps where Sysmon is missing or has been tampered with.
+references:
+  - https://attack.mitre.org/techniques/T1562/002/
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4657
+    ObjectName|endswith: '\Services\EventLog'
+    ObjectValueName: 'Start'
+    NewValue: '4'
+  condition: selection
+falsepositives:
+  - None expected. Needs registry auditing (SACL) on the key.
+level: critical

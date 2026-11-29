@@ -1,0 +1,3 @@
+``` Windows Event Log Service Disabled via Registry ```
+``` Generated from rules/registry_set_win_eventlog_service_disabled.yml - do not edit. ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" Channel="Microsoft-Windows-Sysmon/Operational" EventCode=13 TargetObject="*\\Services\\EventLog\\Start" Details="DWORD (0x00000004)"

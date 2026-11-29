@@ -1,0 +1,3 @@
+``` EventLog Service Start Type Changed (Security 4657) ```
+``` Generated from rules/win_security_eventlog_service_start_modified.yml - do not edit. ```
+source="WinEventLog:Security" Channel="Security" EventCode=4657 ObjectName="*\\Services\\EventLog" ObjectValueName="Start" NewValue="4"

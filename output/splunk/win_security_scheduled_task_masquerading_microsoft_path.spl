@@ -1,0 +1,3 @@
+``` Scheduled Task Under \Microsoft\Windows\ Authored by a User Account ```
+``` Generated from rules/win_security_scheduled_task_masquerading_microsoft_path.yml - do not edit. ```
+source="WinEventLog:Security" Channel="Security" EventCode=4698 TaskName="\\Microsoft\\Windows\\*" NOT (TaskContent IN ("*<Author>$(*", "*<Author>Microsoft*"))

@@ -1,0 +1,31 @@
+title: Scheduled Task Under \Microsoft\Windows\ Authored by a User Account
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f06
+status: test
+description: |
+  A new scheduled task (4698) was placed under \Microsoft\Windows\, where built-in tasks
+  live, but its Author is a normal DOMAIN\user rather than Microsoft or a system resource
+  string. Attackers use these paths so the task blends in.
+references:
+  - https://attack.mitre.org/techniques/T1036/004/
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1036.004
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+    TaskName|startswith: '\Microsoft\Windows\'
+  filter_builtin_author:
+    TaskContent|contains:
+      - '<Author>$('
+      - '<Author>Microsoft'
+  condition: selection and not filter_builtin_author
+falsepositives:
+  - Some Windows updates and Office installers register tasks here with odd Author values. Review once and allow-list.
+level: high

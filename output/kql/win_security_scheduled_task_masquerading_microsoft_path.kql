@@ -1,0 +1,5 @@
+// Scheduled Task Under \Microsoft\Windows\ Authored by a User Account
+// Generated from rules/win_security_scheduled_task_masquerading_microsoft_path.yml - do not edit.
+// NOT CONVERTED - no KQL schema has the fields this rule needs.
+//   Sentinel SecurityEvent: Invalid SigmaDetectionItem field name encountered: TaskName. Please use valid fields for the SecurityEvent table, or the following fields that have fieldmapping
+//   Defender XDR: Unable to determine table name from rule.  The query table is determined in the following order of priority:

@@ -1,0 +1,31 @@
+title: LSASS Dump via comsvcs.dll MiniDump
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f01
+status: test
+description: |
+  rundll32.exe calling the MiniDump export of comsvcs.dll. This is a well-known
+  living-off-the-land way to dump process memory, almost always aimed at lsass.exe.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://github.com/Khanu123/threat-hunting-case-files/tree/main/cases/01-lsass-dump-comsvcs
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+  - attack.defense-evasion
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\rundll32.exe'
+    - OriginalFileName: 'RUNDLL32.EXE'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'comsvcs'
+      - 'minidump'
+  condition: all of selection_*
+falsepositives:
+  - None known. Legitimate LSASS dumps for troubleshooting use procdump or Task Manager.
+level: high

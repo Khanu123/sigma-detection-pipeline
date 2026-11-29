@@ -1,0 +1,4 @@
+// LSASS Memory Read by Unusual Process
+// Generated from rules/proc_access_win_lsass_memory_read_unusual_process.yml - do not edit.
+// NOT CONVERTED - no KQL schema has the fields this rule needs.
+//   Defender XDR: Unable to determine table name from rule.  The query table is determined in the following order of priority:

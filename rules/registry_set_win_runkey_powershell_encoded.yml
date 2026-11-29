@@ -1,0 +1,40 @@
+title: Run Key Set by PowerShell to Launch Hidden or Encoded PowerShell
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f03
+status: test
+description: |
+  PowerShell writes a Run/RunOnce value whose data starts PowerShell hidden or with an
+  encoded command. This is how Empire and similar frameworks persist.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+  - https://github.com/Khanu123/threat-hunting-case-files/tree/main/cases/02-runkey-persistence-empire
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\CurrentVersion\Run'  # covers Run and RunOnce
+  selection_writer:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_data:
+    Details|contains:
+      - 'powershell'
+      - 'pwsh'
+  selection_flags:
+    Details|contains:
+      - ' -enc'
+      - ' -e '
+      - '-EncodedCommand'
+      - '-w hidden'
+      - '-win hidden'
+      - '-windowstyle hidden'
+  condition: all of selection_*
+falsepositives:
+  - Rare. Some management scripts set Run keys, but they don't usually hide or encode the command.
+level: high

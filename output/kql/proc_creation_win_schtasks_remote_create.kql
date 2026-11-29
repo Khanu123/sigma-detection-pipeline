@@ -1,0 +1,5 @@
+// Scheduled Task Created on a Remote Host
+// Generated from rules/proc_creation_win_schtasks_remote_create.yml - do not edit.
+// Target: Defender XDR
+DeviceProcessEvents
+| where (FolderPath endswith "\\schtasks.exe" or ProcessVersionInfoOriginalFileName =~ "schtasks.exe") and (ProcessCommandLine contains "/create" or ProcessCommandLine contains "-create") and (ProcessCommandLine contains " /s " or ProcessCommandLine contains " -s ")

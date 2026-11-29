@@ -1,0 +1,5 @@
+// Run Key Set by PowerShell to Launch Hidden or Encoded PowerShell
+// Generated from rules/registry_set_win_runkey_powershell_encoded.yml - do not edit.
+// Target: Defender XDR
+DeviceRegistryEvents
+| where RegistryKey contains "\\CurrentVersion\\Run" and (InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\pwsh.exe") and (RegistryValueData contains "powershell" or RegistryValueData contains "pwsh") and (RegistryValueData contains " -enc" or RegistryValueData contains " -e " or RegistryValueData contains "-EncodedCommand" or RegistryValueData contains "-w hidden" or RegistryValueData contains "-win hidden" or RegistryValueData contains "-windowstyle hidden")

@@ -1,0 +1,22 @@
+title: Security Audit Log Cleared
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f09
+status: test
+description: |
+  The Security event log was cleared (1102). Attackers clear logs to remove evidence.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Lab and test machines that are reset regularly. In the OTRF recordings the lab clears logs before each run, so this rule fires on case 01 by design (see tests/expectations.yml).
+level: high

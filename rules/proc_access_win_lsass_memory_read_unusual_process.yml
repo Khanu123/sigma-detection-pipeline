@@ -1,0 +1,39 @@
+title: LSASS Memory Read by Unusual Process
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f02
+status: test
+description: |
+  A process outside the normal Windows/AV set opened lsass.exe with an access mask
+  that includes PROCESS_VM_READ (0x10). Reading LSASS memory is required to extract
+  credentials. The listed masks are the ones commonly seen with dumping tools.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_system:
+    SourceImage|endswith:
+      - '\wininit.exe'
+      - '\csrss.exe'
+      - '\lsass.exe'
+      - '\svchost.exe'
+      - '\MsMpEng.exe'
+      - '\taskmgr.exe'
+      - '\MRT.exe'
+  condition: selection and not filter_system
+falsepositives:
+  - EDR, backup and monitoring agents. Add their full paths to the filter after checking they are signed.
+level: high

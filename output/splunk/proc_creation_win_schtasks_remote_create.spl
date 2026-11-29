@@ -1,0 +1,3 @@
+``` Scheduled Task Created on a Remote Host ```
+``` Generated from rules/proc_creation_win_schtasks_remote_create.yml - do not edit. ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" Channel="Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\schtasks.exe" OR OriginalFileName="schtasks.exe" CommandLine IN ("*/create*", "*-create*") CommandLine IN ("* /s *", "* -s *")

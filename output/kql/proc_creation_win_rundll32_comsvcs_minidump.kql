@@ -1,0 +1,5 @@
+// LSASS Dump via comsvcs.dll MiniDump
+// Generated from rules/proc_creation_win_rundll32_comsvcs_minidump.yml - do not edit.
+// Target: Defender XDR
+DeviceProcessEvents
+| where (FolderPath endswith "\\rundll32.exe" or ProcessVersionInfoOriginalFileName =~ "RUNDLL32.EXE") and (ProcessCommandLine contains "comsvcs" and ProcessCommandLine contains "minidump")

@@ -1,0 +1,3 @@
+``` LSASS Memory Read by Unusual Process ```
+``` Generated from rules/proc_access_win_lsass_memory_read_unusual_process.yml - do not edit. ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" Channel="Microsoft-Windows-Sysmon/Operational" EventCode=10 TargetImage="*\\lsass.exe" GrantedAccess IN ("0x1010", "0x1410", "0x1438", "0x143a", "0x1fffff") NOT (SourceImage IN ("*\\wininit.exe", "*\\csrss.exe", "*\\lsass.exe", "*\\svchost.exe", "*\\MsMpEng.exe", "*\\taskmgr.exe", "*\\MRT.exe"))

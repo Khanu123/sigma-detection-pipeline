@@ -1,0 +1,5 @@
+// EventLog Service Start Type Changed (Security 4657)
+// Generated from rules/win_security_eventlog_service_start_modified.yml - do not edit.
+// Target: Sentinel SecurityEvent
+SecurityEvent
+| where EventID == 4657 and ObjectName endswith "\\Services\\EventLog" and ObjectValueName =~ "Start" and NewValue =~ "4"

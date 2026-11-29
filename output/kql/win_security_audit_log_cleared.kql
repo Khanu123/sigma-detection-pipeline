@@ -1,0 +1,5 @@
+// Security Audit Log Cleared
+// Generated from rules/win_security_audit_log_cleared.yml - do not edit.
+// Target: Sentinel SecurityEvent
+SecurityEvent
+| where EventID == 1102

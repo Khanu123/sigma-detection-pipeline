@@ -1,0 +1,5 @@
+// Windows Event Log Service Disabled via Registry
+// Generated from rules/registry_set_win_eventlog_service_disabled.yml - do not edit.
+// Target: Defender XDR
+DeviceRegistryEvents
+| where RegistryKey endswith "\\Services\\EventLog\\Start" and RegistryValueData =~ "DWORD (0x00000004)"

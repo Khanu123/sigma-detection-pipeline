@@ -1,0 +1,20 @@
+# How many events each rule must match in each OTRF recording.
+# Anything not listed must match 0 - every other recording is a false-positive test.
+proc_creation_win_rundll32_comsvcs_minidump:
+  case01_lsass_comsvcs: 1          # Sysmon 1 for rundll32 comsvcs.dll MiniDump
+proc_access_win_lsass_memory_read_unusual_process:
+  case01_lsass_comsvcs: 2          # Sysmon 10, access 0x1410 then 0x1fffff
+registry_set_win_runkey_powershell_encoded:
+  case02_runkey_empire: 1          # HKLM\...\Run\Updater
+registry_set_win_base64_payload_in_registry:
+  case02_runkey_empire: 1          # HKLM\...\CurrentVersion\Debug payload store
+proc_creation_win_schtasks_remote_create:
+  case03_remote_schtask: 1         # schtasks /create ... /S WORKSTATION6
+win_security_scheduled_task_masquerading_microsoft_path:
+  case03_remote_schtask: 1         # 4698 \Microsoft\Windows\...\EventCacheManager by pgustavo
+registry_set_win_eventlog_service_disabled:
+  case04_eventlog_disabled: 1      # Sysmon 13 EventLog\Start = 4
+win_security_eventlog_service_start_modified:
+  case04_eventlog_disabled: 1      # Security 4657 Start 2 -> 4
+win_security_audit_log_cleared:
+  case01_lsass_comsvcs: 1          # OTRF lab clears the log before recording - expected, documented

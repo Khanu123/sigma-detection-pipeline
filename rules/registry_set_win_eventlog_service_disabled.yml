@@ -1,0 +1,25 @@
+title: Windows Event Log Service Disabled via Registry
+id: 0c7a2f4e-5b1d-4e8a-9c3f-2a6d8e1b7f07
+status: test
+description: |
+  The Start value of the EventLog service set to 4 (Disabled). After the next reboot
+  the host records no Windows events at all.
+references:
+  - https://attack.mitre.org/techniques/T1562/002/
+  - https://github.com/Khanu123/threat-hunting-case-files/tree/main/cases/04-eventlog-service-disabled
+author: Umar Khan
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\Services\EventLog\Start'
+    Details: 'DWORD (0x00000004)'
+  condition: selection
+falsepositives:
+  - None expected.
+level: critical

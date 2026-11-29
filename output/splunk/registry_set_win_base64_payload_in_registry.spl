@@ -1,0 +1,4 @@
+``` Large Base64 Payload Written to the Registry by PowerShell ```
+``` Generated from rules/registry_set_win_base64_payload_in_registry.yml - do not edit. ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" Channel="Microsoft-Windows-Sysmon/Operational" EventCode=13 Image IN ("*\\powershell.exe", "*\\pwsh.exe")
+| regex Details="^[A-Za-z0-9+/]{200,}={0,2}$"

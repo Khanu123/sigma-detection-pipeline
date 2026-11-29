@@ -1,0 +1,3 @@
+``` Run Key Set by PowerShell to Launch Hidden or Encoded PowerShell ```
+``` Generated from rules/registry_set_win_runkey_powershell_encoded.yml - do not edit. ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" Channel="Microsoft-Windows-Sysmon/Operational" EventCode=13 TargetObject="*\\CurrentVersion\\Run*" Image IN ("*\\powershell.exe", "*\\pwsh.exe") Details IN ("*powershell*", "*pwsh*") Details IN ("* -enc*", "* -e *", "*-EncodedCommand*", "*-w hidden*", "*-win hidden*", "*-windowstyle hidden*")
